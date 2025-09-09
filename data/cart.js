@@ -42,3 +42,16 @@ export function updateCartQuantity(){
       document.querySelector('.cart-quantity').innerText = cartQuantity
         
 }
+
+
+export function removeFromCart(productId){
+    const newCart = [];
+
+    cart.forEach((cartItem)=>{
+      if(cartItem.productId !== productId){
+        newCart.push(cartItem)
+      }
+    })
+
+    cart = newCart
+}
