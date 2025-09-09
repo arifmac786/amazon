@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js'
+import { addToCart,updateCartQuantity } from '../data/cart.js'
 import { products } from '../data/products.js';
 let productsHTML = '';
 products.forEach((product)=>{
@@ -54,37 +54,17 @@ products.forEach((product)=>{
 })
 
 document.querySelector('.product-container-js').innerHTML = productsHTML
+ 
 
-let addToCart = document.querySelectorAll('.js-add-to-cart')
-addToCart.forEach((button)=>{
-    button.addEventListener('click',()=>{
-     const productId = button.dataset.productId;
-     
-     let matching;
+let cartBtn = document.querySelectorAll('.js-add-to-cart')
+      cartBtn.forEach((button)=>{
+      button.addEventListener('click',()=>{
+      const productId = button.dataset.productId;
+      addToCart(productId)
+      updateCartQuantity()
 
-     cart.forEach((item)=>{
-        if(productId === item.productId){
-            matching = item
-        }
+  });
 
-     })
-
-     if(matching){
-        matching.quantity += 1
-     }else{
-
-     cart.push({
-        productId:productId,
-        quantity:1
-     })}
-    let cartQuantity = 0
-     cart.forEach((item)=>{
-        cartQuantity += item.quantity
-     })
-      document.querySelector('.cart-quantity').innerText = cartQuantity
-        
-    });
-    
-});
+  });
 
  
