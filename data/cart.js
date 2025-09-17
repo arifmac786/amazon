@@ -78,3 +78,18 @@ export function removeFromCart(productId){
 // export function removeFromCart(productId){
 //     cart = cart.filter((cartItem)=>cartItem.id !== productId)
 // }
+
+export function updateDeliveryOption(productId,deliveryOptionId){
+ let matching;
+
+     cart.forEach((item)=>{
+        if(productId === item.productId){
+            matching = item
+        }
+
+     })
+matching.deliveryOptionId = deliveryOptionId
+saveToStorage()
+  
+
+}
